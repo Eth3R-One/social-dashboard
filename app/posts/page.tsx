@@ -22,7 +22,8 @@ type PostType = {
 };
 
 export default function PostsPage() {
-  const { data, loading, error, refetch } = useFetch<PostType[]>("posts");
+  const { data, loading, error, refetch, triggerError } =
+    useFetch<PostType[]>("posts");
   const [selectedPost, setSelectedPost] = useState<PostType | null>(null);
   const [open, setOpen] = useState(false);
 
@@ -56,6 +57,15 @@ export default function PostsPage() {
             className="px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl hover:from-primary-600 hover:to-primary-700 transition-all duration-200 font-medium shadow-lg shadow-primary-500/25"
           >
             Create Post
+          </motion.button>
+          <motion.button
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+            onClick={triggerError}
+            className="px-4 py-2 bg-error-50 text-error-700 rounded-xl hover:bg-error-100 transition-colors duration-200 font-medium border border-error-200"
+            title="Test error handling"
+          >
+            Trigger Error
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
@@ -123,30 +133,22 @@ export default function PostsPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
+              onClick={() => {
+                setSelectedPost(post);
+                setOpen(true);
+              }}
             >
               <Card hover className={`h-full flex flex-col border-l-4`}>
                 <CardHeader size="md">
                   <div className="flex items-start justify-between mb-3">
                     <span
-                      className={`text-xs font-medium px-3 py-1 rounded-full border ${
-                        index % 4 === 0
-                          ? "text-primary-600 bg-gradient-to-r from-primary-50 to-primary-100 border-primary-200"
-                          : index % 4 === 1
-                          ? "text-secondary-600 bg-gradient-to-r from-secondary-50 to-secondary-100 border-secondary-200"
-                          : index % 4 === 2
-                          ? "text-success-600 bg-gradient-to-r from-success-50 to-success-100 border-success-200"
-                          : "text-warning-600 bg-gradient-to-r from-warning-50 to-warning-100 border-warning-200"
-                      }`}
+                      className={`text-xs font-medium px-3 py-1 rounded-full border text-primary-600 bg-gradient-to-r from-primary-50 to-primary-100 border-primary-200`}
                     >
                       #{post.id}
                     </span>
                     <motion.button
                       whileHover={{ scale: 1.1 }}
                       whileTap={{ scale: 0.9 }}
-                      onClick={() => {
-                        setSelectedPost(post);
-                        setOpen(true);
-                      }}
                       className="p-2 rounded-lg hover:bg-secondary-50 transition-colors duration-200 group"
                     >
                       <Eye className="h-5 w-5 text-neutral-400 group-hover:text-secondary-600" />
@@ -166,15 +168,10 @@ export default function PostsPage() {
                 <CardFooter size="md">
                   <Link
                     href={`/posts/${post.id}`}
-                    className={`w-full px-4 py-2.5 font-medium rounded-xl transition-all duration-200 text-center shadow-sm hover:shadow-md ${
-                      index % 4 === 0
-                        ? "bg-gradient-to-r from-primary-50 to-primary-100 hover:from-primary-500 hover:to-primary-600 text-primary-700 hover:text-white border border-primary-200 hover:border-primary-500"
-                        : index % 4 === 1
-                        ? "bg-gradient-to-r from-secondary-50 to-secondary-100 hover:from-secondary-500 hover:to-secondary-600 text-secondary-700 hover:text-white border border-secondary-200 hover:border-secondary-500"
-                        : index % 4 === 2
-                        ? "bg-gradient-to-r from-success-50 to-success-100 hover:from-success-500 hover:to-success-600 text-success-700 hover:text-white border border-success-200 hover:border-success-500"
-                        : "bg-gradient-to-r from-warning-50 to-warning-100 hover:from-warning-500 hover:to-warning-600 text-warning-700 hover:text-white border border-warning-200 hover:border-warning-500"
-                    }`}
+                    className={`w-full px-4 py-2.5 font-medium rounded-xl transition-all duration-200 text-center shadow-sm hover:shadow-md bg-gradient-to-r from-primary-50 to-primary-100 hover:from-primary-500 hover:to-primary-600 text-primary-700 hover:text-primary-100 border border-primary-200 hover:border-primary-500`}
+                    onClick={(evt) => {
+                      evt.stopPropagation();
+                    }}
                   >
                     Read More
                   </Link>
