@@ -2,51 +2,50 @@
 
 A modern, responsive social dashboard application built with Next.js 15, featuring real-time data visualization, user management, and secure authentication. This application demonstrates best practices in modern web development with a focus on performance, accessibility, and user experience.
 
-## 🚀 Features
+## Features
 
-### 📊 **Dashboard Analytics**
+### **Dashboard Analytics**
 
-- **Real-time Metrics**: Live statistics with animated counters and trend indicators
 - **Interactive Charts**: Beautiful data visualizations with hover effects
 - **Responsive Cards**: Adaptive stat cards that work seamlessly across all devices
 - **Performance Indicators**: Color-coded metrics with up/down trend arrows
 
-### 👥 **User Management**
+### **User Management**
 
 - **User Directory**: Complete user listing with search and filtering capabilities
 - **User Profiles**: Detailed user information with contact details and company info
 - **Interactive Tables**: Responsive tables with mobile-optimized layouts
 - **User Details Modal**: Quick preview of user information without page navigation
 
-### 📝 **Content Management**
+### **Content Management**
 
 - **Posts Feed**: Dynamic posts listing fetched from JSONPlaceholder API
 - **Post Details**: Individual post pages with author information
 - **Content Cards**: Responsive post cards with preview and interaction options
 - **Real-time Updates**: Live data fetching with loading states and error handling
 
-### 🔐 **Authentication System**
+### **Authentication System**
 
 - **Google OAuth**: Secure sign-in with Google accounts using Auth.js v5
 - **Protected Routes**: Middleware-based route protection for sensitive pages
 - **Session Management**: Persistent user sessions with automatic token refresh
 - **Profile Management**: User profile page with account settings and preferences
 
-### 📱 **Mobile-First Design**
+### **Mobile-First Design**
 
 - **Responsive Layout**: Optimized for mobile, tablet, and desktop devices
 - **Touch-Friendly**: 44px minimum touch targets for optimal mobile interaction
 - **Adaptive Navigation**: Collapsible sidebar and mobile-optimized navigation
 - **Progressive Enhancement**: Enhanced experience on larger screens
 
-### 🎨 **Modern UI/UX**
+### **Modern UI/UX**
 
 - **Design System**: Consistent color palette and typography across all components
 - **Smooth Animations**: Framer Motion animations for enhanced user experience
 - **Loading States**: Professional skeleton loading and progress indicators
 - **Error Handling**: Comprehensive error states with retry functionality
 
-## 🛠 Technology Stack
+## Technology Stack
 
 ### **Frontend Framework**
 
@@ -69,7 +68,6 @@ A modern, responsive social dashboard application built with Next.js 15, featuri
 
 - **[JSONPlaceholder](https://jsonplaceholder.typicode.com/)** - Fake REST API for testing
 - **Custom Hooks** - Reusable data fetching with error handling
-- **SWR Pattern** - Stale-while-revalidate data fetching strategy
 
 ### **Development Tools**
 
@@ -77,7 +75,7 @@ A modern, responsive social dashboard application built with Next.js 15, featuri
 - **[Prettier](https://prettier.io/)** - Code formatting
 - **[Turbopack](https://turbo.build/pack)** - Fast bundler for development
 
-## 📦 Installation
+## Installation
 
 ### **Prerequisites**
 
@@ -128,7 +126,7 @@ GOOGLE_CLIENT_ID=your-google-client-id-here
 GOOGLE_CLIENT_SECRET=your-google-client-secret-here
 ```
 
-## 🔧 Environment Configuration
+## Environment Configuration
 
 ### **Google OAuth Setup**
 
@@ -164,7 +162,7 @@ GOOGLE_CLIENT_SECRET=your-google-client-secret-here
 openssl rand -base64 32
 ```
 
-## 🚀 Development Commands
+## Development Commands
 
 ### **Start Development Server**
 
@@ -208,47 +206,7 @@ npm run lint
 npm run type-check
 ```
 
-## 📁 Project Structure
-
-```
-social-dashboard/
-├── app/                          # Next.js App Router
-│   ├── api/auth/[...nextauth]/   # Auth.js API routes
-│   ├── auth/signin/              # Authentication pages
-│   ├── posts/                    # Posts pages
-│   │   ├── [id]/                 # Dynamic post detail pages
-│   │   └── page.tsx              # Posts listing page
-│   ├── users/                    # Users pages
-│   │   ├── [id]/                 # Dynamic user detail pages
-│   │   └── page.tsx              # Users listing page
-│   ├── profile/                  # Protected profile page
-│   ├── layout.tsx                # Root layout component
-│   ├── page.tsx                  # Dashboard home page
-│   └── globals.css               # Global styles
-├── components/                   # Reusable UI components
-│   ├── AuthProvider.tsx          # Authentication context provider
-│   ├── AuthStatus.tsx            # Authentication status indicator
-│   ├── Card.tsx                  # Card component system
-│   ├── Layout.tsx                # Main layout wrapper
-│   ├── LoadingSkeleton.tsx       # Loading state components
-│   ├── Modal.tsx                 # Modal component system
-│   ├── Navbar.tsx                # Navigation bar
-│   ├── Sidebar.tsx               # Sidebar navigation
-│   ├── SignInButton.tsx          # Authentication buttons
-│   ├── SignOutButton.tsx         # Sign out functionality
-│   └── StatCard.tsx              # Statistics display cards
-├── hooks/                        # Custom React hooks
-│   └── useFetch.ts               # Data fetching hook
-├── auth.ts                       # Auth.js configuration
-├── middleware.ts                 # Route protection middleware
-├── tailwind.config.ts            # Tailwind CSS configuration
-├── next.config.ts                # Next.js configuration
-├── .env.example                  # Environment variables template
-├── AUTHENTICATION.md             # Authentication setup guide
-└── README.md                     # Project documentation
-```
-
-## 🎯 Key Features Deep Dive
+## Key Features Deep Dive
 
 ### **Responsive Design System**
 
@@ -280,19 +238,7 @@ Efficient data fetching and state management:
 - **Loading States**: Professional skeleton loading components
 - **Real-time Updates**: Live data synchronization with API endpoints
 
-### **Performance Optimizations**
-
-Built for speed and efficiency:
-
-- **Next.js 15**: Latest performance optimizations and App Router
-- **Turbopack**: Fast bundler for development
-- **Image Optimization**: Automatic image optimization with Next.js Image component
-- **Code Splitting**: Automatic code splitting for optimal loading
-- **Lazy Loading**: Components and routes loaded on demand
-
-## 🔐 Authentication Setup
-
-For detailed authentication setup instructions, see [AUTHENTICATION.md](./AUTHENTICATION.md).
+## Authentication Setup
 
 ### **Quick Setup**
 
@@ -307,7 +253,7 @@ The following routes require authentication:
 - `/profile` - User profile and account settings
 - Any route matching `/users/:path*` (configurable in middleware)
 
-## 🚀 Deployment Guide
+## Deployment Guide
 
 ### **Vercel (Recommended)**
 
@@ -343,87 +289,6 @@ The application can be deployed to any platform that supports Node.js:
 - **Railway**: Connect repository and set environment variables
 - **DigitalOcean App Platform**: Use the web interface or doctl CLI
 - **AWS Amplify**: Connect repository and configure build settings
-
-### **Docker Deployment**
-
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY package*.json ./
-RUN npm ci --only=production
-COPY . .
-RUN npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
-## 🤝 Contributing Guidelines
-
-### **Code Standards**
-
-- **TypeScript**: All code must be written in TypeScript with proper type definitions
-- **ESLint**: Follow the configured ESLint rules
-- **Prettier**: Use Prettier for consistent code formatting
-- **Component Structure**: Follow the established component patterns
-
-### **Development Workflow**
-
-1. **Fork the Repository**
-2. **Create Feature Branch**
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-3. **Make Changes**: Implement your feature with tests
-4. **Run Quality Checks**
-   ```bash
-   npm run lint
-   npm run type-check
-   npm run build
-   ```
-5. **Commit Changes**: Use conventional commit messages
-6. **Create Pull Request**: Describe your changes and link any issues
-
-### **Commit Message Convention**
-
-```
-type(scope): description
-
-feat(auth): add Google OAuth integration
-fix(ui): resolve mobile navigation issues
-docs(readme): update installation instructions
-style(components): improve button hover states
-refactor(hooks): optimize useFetch performance
-test(auth): add authentication flow tests
-```
-
-### **Pull Request Guidelines**
-
-- **Clear Description**: Explain what changes were made and why
-- **Screenshots**: Include before/after screenshots for UI changes
-- **Testing**: Ensure all tests pass and add new tests for new features
-- **Documentation**: Update documentation for any API or feature changes
-
-## 📄 License
-
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
-
-## 🙏 Acknowledgments
-
-- **Next.js Team** - For the amazing React framework
-- **Vercel** - For hosting and deployment platform
-- **Auth.js Team** - For the comprehensive authentication solution
-- **Tailwind CSS** - For the utility-first CSS framework
-- **Framer Motion** - For beautiful animations and interactions
-- **JSONPlaceholder** - For the fake REST API for testing
-
-## 📞 Support
-
-If you encounter any issues or have questions:
-
-1. **Check Documentation**: Review this README and [AUTHENTICATION.md](./AUTHENTICATION.md)
-2. **Search Issues**: Look through existing GitHub issues
-3. **Create Issue**: Open a new issue with detailed information
-4. **Community**: Join our community discussions
 
 ---
 

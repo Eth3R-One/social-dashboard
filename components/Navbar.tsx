@@ -1,6 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
-import { Filter, Search, Menu, Bell, Settings } from "lucide-react";
+import { Filter, Search, Menu, Settings } from "lucide-react";
 import AuthStatus from "./AuthStatus";
 
 interface NavbarProps {
@@ -48,30 +48,8 @@ const Navbar = ({ onMobileSidebarToggle, sidebarCollapsed }: NavbarProps) => {
           </div>
 
           {/* Right Section - Actions & Profile */}
-          <div className="flex items-center gap-3">
-            {/* Filter Button - Hidden on mobile */}
-            <button className="hidden sm:flex items-center gap-2 px-4 py-2.5 bg-primary-50 border border-primary-200 rounded-xl hover:bg-primary-100 transition-colors duration-200 group">
-              <Filter className="h-4 w-4 text-primary-600 group-hover:text-primary-700" />
-              <span className="text-primary-700 font-medium text-sm group-hover:text-primary-800">
-                Filter
-              </span>
-            </button>
-
-            {/* Notifications */}
-            <button className="relative p-3 rounded-xl hover:bg-secondary-50 transition-colors duration-200 group min-h-[44px] min-w-[44px] touch-manipulation active:bg-secondary-100">
-              <Bell className="h-5 w-5 text-neutral-600 group-hover:text-secondary-600" />
-              {/* Notification Badge */}
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-secondary-500 rounded-full border-2 border-white"></div>
-            </button>
-
-            {/* Settings */}
-            <button className="hidden sm:flex p-3 rounded-xl hover:bg-neutral-100 transition-colors duration-200 group min-h-[44px] min-w-[44px] touch-manipulation active:bg-neutral-200">
-              <Settings className="h-5 w-5 text-neutral-600 group-hover:text-primary-600" />
-            </button>
-
-            {/* Authentication Status */}
-            <AuthStatus />
-          </div>
+          {/* Authentication Status */}
+          <AuthStatus />
         </div>
       </div>
     </motion.header>

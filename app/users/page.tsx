@@ -59,23 +59,6 @@ export default function UsersPage() {
             Manage and view user information
           </p>
         </div>
-
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="px-4 py-3 bg-primary-50 text-primary-700 rounded-xl hover:bg-primary-100 transition-colors duration-200 font-medium border border-primary-200 min-h-[48px] touch-manipulation active:bg-primary-200"
-          >
-            Add User
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="px-4 py-3 bg-secondary-50 text-secondary-700 rounded-xl hover:bg-secondary-100 transition-colors duration-200 font-medium border border-secondary-200 min-h-[48px] touch-manipulation active:bg-secondary-200"
-          >
-            Export
-          </motion.button>
-        </div>
       </motion.div>
 
       {/* Loading State */}

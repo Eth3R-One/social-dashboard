@@ -69,13 +69,6 @@ export default function PostsPage() {
           >
             Trigger Error
           </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="px-4 py-2 bg-secondary-50 text-secondary-700 rounded-xl hover:bg-secondary-100 transition-colors duration-200 font-medium border border-secondary-200"
-          >
-            Filter
-          </motion.button>
         </div>
       </motion.div>
 

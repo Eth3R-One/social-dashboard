@@ -206,67 +206,11 @@ export default function UserDetail() {
                       </div>
                     </div>
                   </div>
-
-                  {/* Action Buttons */}
-                  <div className="flex items-center gap-3">
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors duration-200 font-medium"
-                    >
-                      <Edit className="w-4 h-4 mr-2" />
-                      Edit Profile
-                    </motion.button>
-                    <motion.button
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      className="px-4 py-2 bg-secondary-50 text-secondary-700 rounded-xl hover:bg-secondary-100 transition-colors duration-200 font-medium border border-secondary-200"
-                    >
-                      <MessageCircle className="w-4 h-4 mr-2" />
-                      Message
-                    </motion.button>
-                    <button className="p-2 hover:bg-neutral-100 rounded-xl transition-colors duration-200">
-                      <MoreHorizontal className="w-5 h-5 text-neutral-600" />
-                    </button>
-                  </div>
                 </div>
               </div>
             </div>
           </CardContent>
         </Card>
-      </motion.div>
-
-      {/* Stats Cards */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="grid grid-cols-1 md:grid-cols-3 gap-6"
-      >
-        <StatCard
-          title="Posts"
-          value={mockStats.posts.toString()}
-          delta={`${mockStats.posts} total posts`}
-          trend="up"
-          color="primary"
-          icon={<FileText className="w-6 h-6" />}
-        />
-        <StatCard
-          title="Followers"
-          value={mockStats.followers.toLocaleString()}
-          delta="+12% this month"
-          trend="up"
-          color="secondary"
-          icon={<Users className="w-6 h-6" />}
-        />
-        <StatCard
-          title="Following"
-          value={mockStats.following.toString()}
-          delta="Active connections"
-          trend="up"
-          color="success"
-          icon={<Activity className="w-6 h-6" />}
-        />
       </motion.div>
 
       {/* User Details and Posts */}

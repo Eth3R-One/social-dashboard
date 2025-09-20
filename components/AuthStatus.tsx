@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useSession, signIn, signOut } from "next-auth/react";
-import { User, LogIn, LogOut, Loader2 } from "lucide-react";
+import { LogIn, LogOut, Loader2 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
