@@ -73,7 +73,7 @@ export default function SignInPage() {
 
         <div className="mt-8 text-center text-sm text-neutral-600">
           <p>
-            Don't have an account?{" "}
+            {`Don't have an account?`}
             <span className="text-primary-600 font-medium">
               Sign up with Google to get started
             </span>
