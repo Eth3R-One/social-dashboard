@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Filter, Search, Menu, Bell, Settings } from "lucide-react";
+import AuthStatus from "./AuthStatus";
 
 interface NavbarProps {
   onMobileSidebarToggle: () => void;
@@ -67,19 +68,8 @@ const Navbar = ({ onMobileSidebarToggle, sidebarCollapsed }: NavbarProps) => {
               <Settings className="h-5 w-5 text-neutral-600 group-hover:text-primary-600" />
             </button>
 
-            {/* Profile Avatar */}
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="relative"
-            >
-              <button className="w-10 h-10 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center shadow-sm hover:shadow-md transition-all duration-200">
-                <span className="text-sm font-bold text-white">Z</span>
-              </button>
-
-              {/* Online Status Indicator */}
-              <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-success-500 rounded-full border-2 border-white"></div>
-            </motion.div>
+            {/* Authentication Status */}
+            <AuthStatus />
           </div>
         </div>
       </div>

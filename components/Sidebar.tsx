@@ -2,7 +2,14 @@
 import React from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Users, FileText, LayoutDashboard, ChevronLeft, X } from "lucide-react";
+import {
+  Users,
+  FileText,
+  LayoutDashboard,
+  ChevronLeft,
+  X,
+  User,
+} from "lucide-react";
 import { usePathname } from "next/navigation";
 
 const sidebarItems = [
@@ -14,6 +21,7 @@ const sidebarItems = [
   },
   { id: "posts", label: "Posts", icon: FileText, href: "/posts" },
   { id: "users", label: "Users", icon: Users, href: "/users" },
+  { id: "profile", label: "Profile", icon: User, href: "/profile" },
 ];
 
 interface SidebarProps {
