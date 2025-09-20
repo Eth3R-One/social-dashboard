@@ -48,10 +48,10 @@ export default function Modal({
   }, [isOpen]);
 
   const sizeClasses = {
-    sm: "max-w-md",
-    md: "max-w-lg",
-    lg: "max-w-2xl",
-    xl: "max-w-4xl",
+    sm: "max-w-sm sm:max-w-md",
+    md: "max-w-md sm:max-w-lg",
+    lg: "max-w-lg sm:max-w-xl lg:max-w-2xl",
+    xl: "max-w-xl sm:max-w-2xl lg:max-w-4xl",
     full: "max-w-[95vw] max-h-[95vh]",
   };
 
@@ -59,7 +59,7 @@ export default function Modal({
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -78,9 +78,9 @@ export default function Modal({
           <motion.div
             className={`
               relative w-full ${sizeClasses[size]}
-              bg-white rounded-2xl shadow-2xl
+              bg-white rounded-xl sm:rounded-2xl shadow-2xl
               border border-gray-200 overflow-hidden
-              max-h-[90vh] flex flex-col
+              max-h-[95vh] sm:max-h-[90vh] flex flex-col
             `}
             initial={{ scale: 0.95, y: 20, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
@@ -90,7 +90,7 @@ export default function Modal({
           >
             {/* Header */}
             {(title || showCloseButton) && (
-              <div className="flex items-center justify-between p-6 border-b border-gray-200">
+              <div className="flex items-center justify-between p-4 sm:p-6 border-b border-gray-200">
                 <div className="flex-1 min-w-0">
                   {title && (
                     <h2 className="text-xl font-semibold text-gray-900 truncate">
@@ -107,7 +107,7 @@ export default function Modal({
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={onClose}
-                    className="ml-4 p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 text-gray-500 hover:text-gray-700"
+                    className="ml-3 sm:ml-4 p-2 sm:p-3 rounded-lg hover:bg-gray-100 transition-colors duration-200 text-gray-500 hover:text-gray-700 min-h-[44px] min-w-[44px] touch-manipulation active:bg-gray-200"
                   >
                     <X className="w-5 h-5" />
                   </motion.button>
@@ -117,7 +117,7 @@ export default function Modal({
 
             {/* Content */}
             <div className="flex-1 overflow-auto">
-              <div className="p-6">{children}</div>
+              <div className="p-4 sm:p-6">{children}</div>
             </div>
           </motion.div>
         </motion.div>
@@ -135,7 +135,7 @@ export function ModalHeader({
   className?: string;
 }) {
   return (
-    <div className={`p-6 border-b border-gray-200 ${className}`}>
+    <div className={`p-4 sm:p-6 border-b border-gray-200 ${className}`}>
       {children}
     </div>
   );
@@ -148,7 +148,7 @@ export function ModalBody({
   children: React.ReactNode;
   className?: string;
 }) {
-  return <div className={`p-6 ${className}`}>{children}</div>;
+  return <div className={`p-4 sm:p-6 ${className}`}>{children}</div>;
 }
 
 export function ModalFooter({
@@ -160,7 +160,7 @@ export function ModalFooter({
 }) {
   return (
     <div
-      className={`p-6 pt-4 border-t border-gray-200 flex items-center justify-end gap-3 ${className}`}
+      className={`p-4 sm:p-6 pt-3 sm:pt-4 border-t border-gray-200 flex items-center justify-end gap-3 ${className}`}
     >
       {children}
     </div>

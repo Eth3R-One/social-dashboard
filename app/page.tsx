@@ -94,28 +94,28 @@ export default function Home() {
         className="space-y-4"
       >
         <div>
-          <h1 className="text-3xl lg:text-4xl font-bold text-neutral-900 mb-2">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-900 mb-2">
             Welcome to Dashboard
           </h1>
-          <p className="text-lg text-neutral-600 max-w-2xl">
+          <p className="text-base sm:text-lg text-neutral-600 max-w-2xl">
             A modern, responsive dashboard built with Next.js, Tailwind CSS, and
             Framer Motion. Monitor your key metrics and insights in real-time.
           </p>
         </div>
 
         {/* Quick Actions */}
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl hover:from-primary-600 hover:to-primary-700 transition-all duration-200 font-medium shadow-lg shadow-primary-500/25"
+            className="px-6 py-3 bg-gradient-to-r from-primary-500 to-primary-600 text-white rounded-xl hover:from-primary-600 hover:to-primary-700 transition-all duration-200 font-medium shadow-lg shadow-primary-500/25 min-h-[48px] touch-manipulation active:from-primary-700 active:to-primary-800"
           >
             View Analytics
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="px-6 py-3 bg-secondary-50 text-secondary-700 rounded-xl hover:bg-secondary-100 transition-colors duration-200 font-medium border border-secondary-200"
+            className="px-6 py-3 bg-secondary-50 text-secondary-700 rounded-xl hover:bg-secondary-100 transition-colors duration-200 font-medium border border-secondary-200 min-h-[48px] touch-manipulation active:bg-secondary-200"
           >
             Export Data
           </motion.button>
@@ -131,7 +131,7 @@ export default function Home() {
         <h2 className="text-2xl font-bold text-neutral-900 mb-6">
           Key Metrics
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
           {stats.map((stat, index) => (
             <motion.div
               key={stat.title}
@@ -151,13 +151,13 @@ export default function Home() {
         animate={{ opacity: 1 }}
         transition={{ duration: 0.5, delay: 0.4 }}
       >
-        <h2 className="text-2xl font-bold text-gray-800 mb-8 flex items-center gap-4">
-          <div className="w-12 h-12 bg-success-gradient rounded-2xl flex items-center justify-center shadow-lg shadow-green-500/30">
-            <span className="text-2xl">💚</span>
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-800 mb-6 sm:mb-8 flex items-center gap-3 sm:gap-4">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-success-gradient rounded-2xl flex items-center justify-center shadow-lg shadow-green-500/30">
+            <span className="text-lg sm:text-2xl">💚</span>
           </div>
           <span className="text-primary-gradient">Engagement Metrics</span>
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-6">
           {additionalStats.map((stat, index) => (
             <motion.div
               key={stat.title}

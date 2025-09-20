@@ -72,12 +72,16 @@ export default function StatCard({
         y: -4,
         transition: { duration: 0.2, ease: "easeOut" },
       }}
-      className={`group rounded-3xl p-8 transition-all duration-300 hover-lift cursor-pointer ${currentColors.card}`}
+      className={`group rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 transition-all duration-300 hover-lift cursor-pointer ${currentColors.card}`}
     >
-      <div className="flex items-start justify-between gap-4">
+      <div className="flex items-start justify-between gap-3 sm:gap-4">
         <div className="flex-1 min-w-0">
-          <p className="text-sm font-medium text-neutral-600 mb-2">{title}</p>
-          <div className={`text-3xl font-bold ${currentColors.value} mb-1`}>
+          <p className="text-xs sm:text-sm font-medium text-neutral-600 mb-1 sm:mb-2">
+            {title}
+          </p>
+          <div
+            className={`text-xl sm:text-2xl lg:text-3xl font-bold ${currentColors.value} mb-1`}
+          >
             {value}
           </div>
           {delta && (
@@ -119,9 +123,9 @@ export default function StatCard({
           <motion.div
             whileHover={{ scale: 1.1, rotate: 5 }}
             transition={{ duration: 0.2 }}
-            className={`w-16 h-16 rounded-2xl ${currentColors.icon} flex items-center justify-center flex-shrink-0 transition-all duration-300`}
+            className={`w-12 h-12 sm:w-14 sm:h-14 lg:w-16 lg:h-16 rounded-xl sm:rounded-2xl ${currentColors.icon} flex items-center justify-center flex-shrink-0 transition-all duration-300`}
           >
-            <div className="text-2xl">{icon}</div>
+            <div className="text-lg sm:text-xl lg:text-2xl">{icon}</div>
           </motion.div>
         )}
       </div>

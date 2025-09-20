@@ -12,9 +12,11 @@ export default function AuthStatus() {
 
   if (status === "loading") {
     return (
-      <div className="flex items-center gap-2 px-3 py-2 bg-neutral-100 rounded-xl">
+      <div className="flex items-center gap-2 px-3 py-3 bg-neutral-100 rounded-xl min-h-[44px]">
         <Loader2 className="w-4 h-4 animate-spin text-neutral-600" />
-        <span className="text-sm text-neutral-600">Loading...</span>
+        <span className="text-sm text-neutral-600 hidden sm:block">
+          Loading...
+        </span>
       </div>
     );
   }
@@ -27,7 +29,7 @@ export default function AuthStatus() {
           <motion.div
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="flex items-center gap-3 px-3 py-2 bg-primary-50 hover:bg-primary-100 rounded-xl transition-colors duration-200 border border-primary-200"
+            className="flex items-center gap-3 px-3 py-3 bg-primary-50 hover:bg-primary-100 rounded-xl transition-colors duration-200 border border-primary-200 min-h-[44px] touch-manipulation active:bg-primary-200"
           >
             {session.user.image ? (
               <Image
@@ -55,7 +57,7 @@ export default function AuthStatus() {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           onClick={() => signOut({ callbackUrl: "/" })}
-          className="p-2 bg-error-50 text-error-700 rounded-xl hover:bg-error-100 transition-colors duration-200 border border-error-200"
+          className="p-3 bg-error-50 text-error-700 rounded-xl hover:bg-error-100 transition-colors duration-200 border border-error-200 min-h-[44px] min-w-[44px] touch-manipulation active:bg-error-200"
           title="Sign Out"
         >
           <LogOut className="w-4 h-4" />
@@ -69,7 +71,7 @@ export default function AuthStatus() {
       whileHover={{ scale: 1.02 }}
       whileTap={{ scale: 0.98 }}
       onClick={() => signIn("google", { callbackUrl: "/profile" })}
-      className="flex items-center gap-2 px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors duration-200 font-medium"
+      className="flex items-center gap-2 px-4 py-3 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors duration-200 font-medium min-h-[44px] touch-manipulation active:bg-primary-700"
     >
       <LogIn className="w-4 h-4" />
       <span className="hidden sm:block">Sign In</span>

@@ -45,9 +45,9 @@ export function Card({
   };
 
   const sizeClasses = {
-    sm: "rounded-lg",
-    md: "rounded-xl",
-    lg: "rounded-2xl",
+    sm: "rounded-lg sm:rounded-xl",
+    md: "rounded-xl sm:rounded-2xl",
+    lg: "rounded-xl sm:rounded-2xl lg:rounded-3xl",
   };
 
   return (
@@ -88,9 +88,9 @@ export function CardHeader({
   size = "md",
 }: CardHeaderProps) {
   const sizeClasses = {
-    sm: "p-4 border-b border-neutral-100",
-    md: "p-6 border-b border-neutral-100",
-    lg: "p-8 border-b border-neutral-100",
+    sm: "p-3 sm:p-4 border-b border-neutral-100",
+    md: "p-4 sm:p-6 border-b border-neutral-100",
+    lg: "p-5 sm:p-6 lg:p-8 border-b border-neutral-100",
   };
 
   return <div className={`${sizeClasses[size]} ${className}`}>{children}</div>;
@@ -108,9 +108,9 @@ export function CardTitle({
   size = "md",
 }: CardTitleProps) {
   const sizeClasses = {
-    sm: "text-base font-semibold",
-    md: "text-lg font-semibold",
-    lg: "text-xl font-semibold",
+    sm: "text-sm sm:text-base font-semibold",
+    md: "text-base sm:text-lg font-semibold",
+    lg: "text-lg sm:text-xl font-semibold",
   };
 
   return (
@@ -134,9 +134,9 @@ export function CardContent({
   size = "md",
 }: CardContentProps) {
   const sizeClasses = {
-    sm: "p-4",
-    md: "p-6",
-    lg: "p-8",
+    sm: "p-3 sm:p-4",
+    md: "p-4 sm:p-6",
+    lg: "p-5 sm:p-6 lg:p-8",
   };
 
   return <div className={`${sizeClasses[size]} ${className}`}>{children}</div>;
@@ -154,9 +154,9 @@ export function CardFooter({
   size = "md",
 }: CardFooterProps) {
   const sizeClasses = {
-    sm: "p-4 pt-3 border-t border-neutral-100",
-    md: "p-6 pt-4 border-t border-neutral-100",
-    lg: "p-8 pt-6 border-t border-neutral-100",
+    sm: "p-3 sm:p-4 pt-2 sm:pt-3 border-t border-neutral-100",
+    md: "p-4 sm:p-6 pt-3 sm:pt-4 border-t border-neutral-100",
+    lg: "p-5 sm:p-6 lg:p-8 pt-4 sm:pt-5 lg:pt-6 border-t border-neutral-100",
   };
 
   return <div className={`${sizeClasses[size]} ${className}`}>{children}</div>;

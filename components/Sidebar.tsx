@@ -11,6 +11,7 @@ import {
   User,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
+import AuthStatus from "./AuthStatus";
 
 const sidebarItems = [
   {
@@ -169,7 +170,7 @@ export default function Sidebar({
             animate={{ x: 0 }}
             exit={{ x: -320 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden !bg-white fixed top-0 left-0 z-50 w-80 h-screen surface-elevated border-r border-neutral-200 shadow-floating flex flex-col overflow-hidden"
+            className="lg:hidden !bg-white fixed top-0 left-0 z-50 w-full max-w-sm h-screen surface-elevated border-r border-neutral-200 shadow-floating flex flex-col overflow-hidden"
           >
             {/* Mobile Header */}
             <div className="p-6 border-b border-neutral-200">
@@ -205,12 +206,12 @@ export default function Sidebar({
                       href={item.href}
                       onClick={() => onMobileToggle(false)}
                       className={`
-                        w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium
-                        transition-all duration-200
+                        w-full flex items-center gap-4 px-4 py-4 rounded-xl font-medium
+                        transition-all duration-200 min-h-[48px] touch-manipulation
                         ${
                           pathname === item.href
                             ? "bg-primary-500 text-white shadow-lg shadow-primary-500/25"
-                            : "hover:bg-neutral-100 text-neutral-700 hover:text-neutral-900"
+                            : "hover:bg-neutral-100 text-neutral-700 hover:text-neutral-900 active:bg-neutral-200"
                         }
                       `}
                     >
@@ -222,20 +223,10 @@ export default function Sidebar({
               </div>
             </nav>
 
-            {/* Mobile User Profile */}
+            {/* Mobile Authentication */}
             <div className="p-4 border-t border-neutral-200">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-gradient-to-br from-secondary-500 to-secondary-600 rounded-full flex items-center justify-center">
-                  <span className="text-sm font-medium text-white">A</span>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-neutral-800 truncate">
-                    Admin User
-                  </p>
-                  <p className="text-xs text-neutral-500 truncate">
-                    admin@dashboard.com
-                  </p>
-                </div>
+              <div className="flex justify-center">
+                <AuthStatus />
               </div>
             </div>
           </motion.div>

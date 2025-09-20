@@ -50,17 +50,19 @@ export default function ProfilePage() {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900">Profile</h1>
-          <p className="text-neutral-600 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900">
+            Profile
+          </h1>
+          <p className="text-sm sm:text-base text-neutral-600 mt-1">
             Manage your account settings and preferences
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="px-4 py-2 bg-primary-50 text-primary-700 rounded-xl hover:bg-primary-100 transition-colors duration-200 font-medium border border-primary-200"
+            className="px-4 py-3 bg-primary-50 text-primary-700 rounded-xl hover:bg-primary-100 transition-colors duration-200 font-medium border border-primary-200 min-h-[48px] touch-manipulation active:bg-primary-200 flex items-center justify-center"
           >
             <Settings className="w-4 h-4 mr-2" />
             Settings

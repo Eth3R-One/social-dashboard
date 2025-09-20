@@ -52,24 +52,26 @@ export default function UsersPage() {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900">Users</h1>
-          <p className="text-neutral-600 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900">
+            Users
+          </h1>
+          <p className="text-sm sm:text-base text-neutral-600 mt-1">
             Manage and view user information
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="px-4 py-2 bg-primary-50 text-primary-700 rounded-xl hover:bg-primary-100 transition-colors duration-200 font-medium border border-primary-200"
+            className="px-4 py-3 bg-primary-50 text-primary-700 rounded-xl hover:bg-primary-100 transition-colors duration-200 font-medium border border-primary-200 min-h-[48px] touch-manipulation active:bg-primary-200"
           >
             Add User
           </motion.button>
           <motion.button
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
-            className="px-4 py-2 bg-secondary-50 text-secondary-700 rounded-xl hover:bg-secondary-100 transition-colors duration-200 font-medium border border-secondary-200"
+            className="px-4 py-3 bg-secondary-50 text-secondary-700 rounded-xl hover:bg-secondary-100 transition-colors duration-200 font-medium border border-secondary-200 min-h-[48px] touch-manipulation active:bg-secondary-200"
           >
             Export
           </motion.button>
@@ -126,16 +128,16 @@ export default function UsersPage() {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-neutral-200 bg-neutral-50">
-                  <th className="text-left p-6 font-semibold text-neutral-900">
+                  <th className="text-left p-3 sm:p-4 lg:p-6 font-semibold text-neutral-900 text-sm sm:text-base">
                     User
                   </th>
-                  <th className="text-left p-6 font-semibold text-neutral-900 hidden sm:table-cell">
+                  <th className="text-left p-3 sm:p-4 lg:p-6 font-semibold text-neutral-900 hidden sm:table-cell text-sm sm:text-base">
                     Email
                   </th>
-                  <th className="text-left p-6 font-semibold text-neutral-900 hidden md:table-cell">
+                  <th className="text-left p-3 sm:p-4 lg:p-6 font-semibold text-neutral-900 hidden md:table-cell text-sm sm:text-base">
                     Company
                   </th>
-                  <th className="text-right p-6 font-semibold text-neutral-900">
+                  <th className="text-right p-3 sm:p-4 lg:p-6 font-semibold text-neutral-900 text-sm sm:text-base">
                     Actions
                   </th>
                 </tr>
@@ -158,7 +160,7 @@ export default function UsersPage() {
                     }`}
                     onClick={() => setSelected(user)}
                   >
-                    <td className="p-6">
+                    <td className="p-3 sm:p-4 lg:p-6">
                       <div className="flex items-center gap-3">
                         <div
                           className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${
@@ -185,28 +187,28 @@ export default function UsersPage() {
                         </div>
                       </div>
                     </td>
-                    <td className="p-6 hidden sm:table-cell">
-                      <div className="text-neutral-600 truncate max-w-xs">
+                    <td className="p-3 sm:p-4 lg:p-6 hidden sm:table-cell">
+                      <div className="text-neutral-600 truncate max-w-xs text-sm sm:text-base">
                         {user.email}
                       </div>
                     </td>
-                    <td className="p-6 hidden md:table-cell">
-                      <div className="text-neutral-600 truncate max-w-xs">
+                    <td className="p-3 sm:p-4 lg:p-6 hidden md:table-cell">
+                      <div className="text-neutral-600 truncate max-w-xs text-sm sm:text-base">
                         {user.company.name}
                       </div>
                     </td>
-                    <td className="p-6">
+                    <td className="p-3 sm:p-4 lg:p-6">
                       <div className="flex items-center justify-end gap-2">
                         <motion.button
                           whileHover={{ scale: 1.05 }}
                           whileTap={{ scale: 0.95 }}
-                          className="p-2 rounded-lg hover:bg-secondary-50 transition-colors duration-200 text-neutral-400 hover:text-secondary-600 group"
+                          className="p-2 sm:p-3 rounded-lg hover:bg-secondary-50 transition-colors duration-200 text-neutral-400 hover:text-secondary-600 group min-h-[40px] min-w-[40px] touch-manipulation active:bg-secondary-100"
                         >
                           <Eye className="h-4 w-4" />
                         </motion.button>
                         <Link
                           href={`/users/${user.id}`}
-                          className="p-2 rounded-lg hover:bg-primary-50 transition-colors duration-200 text-neutral-400 hover:text-primary-600"
+                          className="p-2 sm:p-3 rounded-lg hover:bg-primary-50 transition-colors duration-200 text-neutral-400 hover:text-primary-600 min-h-[40px] min-w-[40px] touch-manipulation active:bg-primary-100 flex items-center justify-center"
                           onClick={(evt) => {
                             evt.stopPropagation();
                           }}

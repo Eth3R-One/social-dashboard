@@ -28,7 +28,7 @@ export default function PostsPage() {
   const [open, setOpen] = useState(false);
 
   const PostsLoading = () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
       {Array.from({ length: 6 }).map((_, i) => (
         <LoadingSkeleton key={i} variant="card" size="lg" />
       ))}
@@ -44,8 +44,10 @@ export default function PostsPage() {
         className="flex flex-col sm:flex-row sm:items-center justify-between gap-4"
       >
         <div>
-          <h1 className="text-3xl font-bold text-neutral-900">Posts</h1>
-          <p className="text-neutral-600 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-neutral-900">
+            Posts
+          </h1>
+          <p className="text-sm sm:text-base text-neutral-600 mt-1">
             Explore our latest articles and insights
           </p>
         </div>
@@ -125,7 +127,7 @@ export default function PostsPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"
         >
           {data?.map((post, index) => (
             <motion.div

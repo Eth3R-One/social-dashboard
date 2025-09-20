@@ -6,7 +6,7 @@ import SignInButton from "@/components/SignInButton";
 
 export default function SignInPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-secondary-50 flex items-center justify-center p-3 sm:p-4">
       <div className="w-full max-w-md">
         {/* Back to Home */}
         <div className="mb-6">
@@ -21,13 +21,15 @@ export default function SignInPage() {
 
         <Card className="shadow-2xl border-0">
           <CardHeader size="lg" className="text-center">
-            <div className="w-16 h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <span className="text-2xl font-bold text-white">SD</span>
+            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-gradient-to-br from-primary-500 to-primary-600 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <span className="text-xl sm:text-2xl font-bold text-white">
+                SD
+              </span>
             </div>
-            <h1 className="text-2xl font-bold text-neutral-900 mb-2">
+            <h1 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-2">
               Welcome Back
             </h1>
-            <p className="text-neutral-600">
+            <p className="text-sm sm:text-base text-neutral-600">
               Sign in to access your Social Dashboard
             </p>
           </CardHeader>
