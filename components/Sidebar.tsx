@@ -169,15 +169,12 @@ export default function Sidebar({
             animate={{ x: 0 }}
             exit={{ x: -320 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden fixed top-0 left-0 z-50 w-80 h-screen surface-elevated border-r border-neutral-200 shadow-floating flex flex-col overflow-hidden"
+            className="lg:hidden !bg-white fixed top-0 left-0 z-50 w-80 h-screen surface-elevated border-r border-neutral-200 shadow-floating flex flex-col overflow-hidden"
           >
             {/* Mobile Header */}
             <div className="p-6 border-b border-neutral-200">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 bg-gradient-to-br from-primary-500 to-primary-600 rounded-xl flex items-center justify-center">
-                    <span className="text-sm font-bold text-white">Z</span>
-                  </div>
                   <div>
                     <h1 className="text-lg font-bold text-neutral-900">
                       Dashboard

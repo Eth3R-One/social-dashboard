@@ -16,8 +16,9 @@ import {
   Loader2,
 } from "lucide-react";
 import { redirect } from "next/navigation";
-import SignOutButton from "@/components/SignOutButton";
+
 import Image from "next/image";
+import SignOutButton from "@/components/SignOutButton";
 
 export default function ProfilePage() {
   const { data: session, status } = useSession();

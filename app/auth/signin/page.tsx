@@ -2,7 +2,6 @@ import React from "react";
 import { Card, CardContent, CardHeader } from "@/components/Card";
 import { Chrome, ArrowLeft } from "lucide-react";
 import Link from "next/link";
-import { signIn } from "@/auth";
 import SignInButton from "@/components/SignInButton";
 
 export default function SignInPage() {
