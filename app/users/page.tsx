@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 
 import Modal from "../../components/Modal";
-import { Eye } from "lucide-react";
+import { ExternalLink, Eye } from "lucide-react";
 import Link from "next/link";
 const userData = [
   {
@@ -109,6 +109,7 @@ export default function UsersPage() {
                       ? "hover:bg-success-50/50 hover:border-l-4 hover:border-l-success-500"
                       : "hover:bg-warning-50/50 hover:border-l-4 hover:border-l-warning-500"
                   }`}
+                  onClick={() => setSelected(user)}
                 >
                   <td className="p-6">
                     <div className="flex items-center gap-3">
@@ -152,7 +153,6 @@ export default function UsersPage() {
                       <motion.button
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        onClick={() => setSelected(user)}
                         className="p-2 rounded-lg hover:bg-secondary-50 transition-colors duration-200 text-neutral-400 hover:text-secondary-600 group"
                       >
                         <Eye className="h-4 w-4" />
@@ -160,20 +160,11 @@ export default function UsersPage() {
                       <Link
                         href={`/users/${user.id}`}
                         className="p-2 rounded-lg hover:bg-primary-50 transition-colors duration-200 text-neutral-400 hover:text-primary-600"
+                        onClick={(evt) => {
+                          evt.stopPropagation();
+                        }}
                       >
-                        <svg
-                          className="h-4 w-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                          />
-                        </svg>
+                        <ExternalLink className="h-4 w-4" />
                       </Link>
                     </div>
                   </td>
@@ -202,10 +193,10 @@ export default function UsersPage() {
                 </span>
               </div>
               <div>
-                <h3 className="text-xl font-semibold text-neutral-900">
+                <h3 className="text-xl font-semibold text-gray-900">
                   {selected.name}
                 </h3>
-                <p className="text-neutral-600">{selected.email}</p>
+                <p className="text-gray-600">{selected.email}</p>
               </div>
             </div>
 
@@ -213,20 +204,20 @@ export default function UsersPage() {
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-neutral-700">
+                  <label className="text-sm font-medium text-gray-700">
                     Email Address
                   </label>
-                  <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200">
-                    <p className="text-sm text-neutral-900">{selected.email}</p>
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <p className="text-sm text-gray-900">{selected.email}</p>
                   </div>
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-neutral-700">
+                  <label className="text-sm font-medium text-gray-700">
                     Company
                   </label>
-                  <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200">
-                    <p className="text-sm text-neutral-900">
+                  <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                    <p className="text-sm text-gray-900">
                       {selected.company || "N/A"}
                     </p>
                   </div>
@@ -234,11 +225,11 @@ export default function UsersPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-neutral-700">
+                <label className="text-sm font-medium text-gray-700">
                   User ID
                 </label>
-                <div className="p-3 bg-neutral-50 rounded-lg border border-neutral-200">
-                  <p className="text-sm text-neutral-900 font-mono">
+                <div className="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                  <p className="text-sm text-gray-900 font-mono">
                     {selected.id || "Not assigned"}
                   </p>
                 </div>
@@ -246,11 +237,11 @@ export default function UsersPage() {
             </div>
 
             {/* Actions */}
-            <div className="flex items-center gap-3 pt-4 border-t border-neutral-200">
+            <div className="flex items-center gap-3 pt-4 border-t border-gray-200">
               <button className="px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors duration-200 font-medium">
                 Edit User
               </button>
-              <button className="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-xl hover:bg-neutral-200 transition-colors duration-200 font-medium">
+              <button className="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition-colors duration-200 font-medium">
                 Send Message
               </button>
               <button className="px-4 py-2 bg-error-100 text-error-700 rounded-xl hover:bg-error-200 transition-colors duration-200 font-medium ml-auto">

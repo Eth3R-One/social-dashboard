@@ -67,7 +67,7 @@ export default function Modal({
         >
           {/* Backdrop */}
           <motion.div
-            className="absolute inset-0 bg-neutral-900/50 backdrop-blur-sm"
+            className="absolute inset-0 bg-gray-900/50 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -78,8 +78,8 @@ export default function Modal({
           <motion.div
             className={`
               relative w-full ${sizeClasses[size]}
-              surface-elevated rounded-2xl shadow-floating
-              border border-neutral-200/50 overflow-hidden
+              bg-white rounded-2xl shadow-2xl
+              border border-gray-200 overflow-hidden
               max-h-[90vh] flex flex-col
             `}
             initial={{ scale: 0.95, y: 20, opacity: 0 }}
@@ -90,17 +90,15 @@ export default function Modal({
           >
             {/* Header */}
             {(title || showCloseButton) && (
-              <div className="flex items-center justify-between p-6 border-b border-neutral-200">
+              <div className="flex items-center justify-between p-6 border-b border-gray-200">
                 <div className="flex-1 min-w-0">
                   {title && (
-                    <h2 className="text-xl font-semibold text-neutral-900 truncate">
+                    <h2 className="text-xl font-semibold text-gray-900 truncate">
                       {title}
                     </h2>
                   )}
                   {description && (
-                    <p className="text-sm text-neutral-600 mt-1">
-                      {description}
-                    </p>
+                    <p className="text-sm text-gray-600 mt-1">{description}</p>
                   )}
                 </div>
 
@@ -109,7 +107,7 @@ export default function Modal({
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     onClick={onClose}
-                    className="ml-4 p-2 rounded-lg hover:bg-neutral-100 transition-colors duration-200 text-neutral-500 hover:text-neutral-700"
+                    className="ml-4 p-2 rounded-lg hover:bg-gray-100 transition-colors duration-200 text-gray-500 hover:text-gray-700"
                   >
                     <X className="w-5 h-5" />
                   </motion.button>
@@ -137,7 +135,7 @@ export function ModalHeader({
   className?: string;
 }) {
   return (
-    <div className={`p-6 border-b border-neutral-200 ${className}`}>
+    <div className={`p-6 border-b border-gray-200 ${className}`}>
       {children}
     </div>
   );
@@ -162,7 +160,7 @@ export function ModalFooter({
 }) {
   return (
     <div
-      className={`p-6 pt-4 border-t border-neutral-200 flex items-center justify-end gap-3 ${className}`}
+      className={`p-6 pt-4 border-t border-gray-200 flex items-center justify-end gap-3 ${className}`}
     >
       {children}
     </div>

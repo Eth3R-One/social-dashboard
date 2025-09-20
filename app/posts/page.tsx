@@ -124,27 +124,7 @@ export default function PostsPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
             >
-              <Card
-                hover
-                variant={
-                  index % 4 === 0
-                    ? "primary"
-                    : index % 4 === 1
-                    ? "secondary"
-                    : index % 4 === 2
-                    ? "success"
-                    : "warning"
-                }
-                className={`h-full flex flex-col border-l-4 ${
-                  index % 4 === 0
-                    ? "border-l-primary-500"
-                    : index % 4 === 1
-                    ? "border-l-secondary-500"
-                    : index % 4 === 2
-                    ? "border-l-success-500"
-                    : "border-l-warning-500"
-                }`}
-              >
+              <Card hover className={`h-full flex flex-col border-l-4`}>
                 <CardHeader size="md">
                   <div className="flex items-start justify-between mb-3">
                     <span
