@@ -286,15 +286,12 @@ export default function UsersPage() {
 
             {/* Actions */}
             <div className="flex items-center gap-3 pt-4 border-t border-gray-200">
-              <button className="px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors duration-200 font-medium">
-                Edit User
-              </button>
-              <button className="px-4 py-2 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition-colors duration-200 font-medium">
-                Send Message
-              </button>
-              <button className="px-4 py-2 bg-error-100 text-error-700 rounded-xl hover:bg-error-200 transition-colors duration-200 font-medium ml-auto">
-                Delete User
-              </button>
+              <Link
+                href={`/users/${selected.id}`}
+                className="px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors duration-200 font-medium"
+              >
+                View Details
+              </Link>
             </div>
           </div>
         )}

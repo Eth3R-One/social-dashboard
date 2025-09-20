@@ -202,12 +202,12 @@ export default function PostsPage() {
             </div>
 
             <div className="flex items-center gap-3 pt-4 border-t border-neutral-200">
-              <button className="px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors duration-200 font-medium">
-                Edit Post
-              </button>
-              <button className="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-xl hover:bg-neutral-200 transition-colors duration-200 font-medium">
-                Share
-              </button>
+              <Link
+                href={`/posts/${selectedPost.id}`}
+                className="px-4 py-2 bg-primary-500 text-white rounded-xl hover:bg-primary-600 transition-colors duration-200 font-medium"
+              >
+                View Post
+              </Link>
             </div>
           </div>
         </Modal>

@@ -181,46 +181,18 @@ export default function PostDetail() {
 
             {/* Tags */}
             <div className="flex flex-wrap gap-2 mt-6">
-              <span className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-sm font-medium">
-                #Post {post.id}
-              </span>
-              <span className="px-3 py-1 bg-secondary-50 text-secondary-700 rounded-full text-sm font-medium">
-                #User {post.userId}
-              </span>
+              <Link
+                href={`/users/${post.userId}`}
+                className="px-3 py-1 bg-primary-50 text-primary-700 rounded-full text-sm font-medium"
+              >
+                # User {post.userId}
+              </Link>
             </div>
           </CardHeader>
 
           <CardContent size="lg" className="prose prose-neutral max-w-none">
             <div className="text-lg leading-relaxed text-neutral-700">
               <p className="mb-6">{post.body}</p>
-
-              {/* Extended content for demonstration */}
-              <p className="mb-6">
-                This post demonstrates our enhanced post detail page with real
-                data fetched from the JSONPlaceholder API. The content includes
-                proper error handling, loading states, and responsive design.
-              </p>
-
-              <p className="mb-6">
-                The application now fetches both post data and user information
-                to provide a complete view of the content and its author. This
-                showcases the power of our custom useFetch hook for handling
-                multiple API calls efficiently.
-              </p>
-
-              <blockquote className="border-l-4 border-primary-500 pl-6 py-4 bg-primary-50 rounded-r-xl my-8">
-                <p className="text-primary-900 font-medium italic">
-                  "This design system provides excellent user experience with
-                  proper loading states, error handling, and smooth animations."
-                </p>
-              </blockquote>
-
-              <p>
-                The implementation includes intentional error testing
-                capabilities, allowing developers to verify that error states
-                are properly handled and displayed to users in a clear and
-                actionable way.
-              </p>
             </div>
           </CardContent>
 
